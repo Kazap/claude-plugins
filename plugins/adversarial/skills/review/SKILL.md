@@ -49,7 +49,7 @@ The calling skill's instructions are already in this conversation. They may hand
 
 | Item | What you do with it |
 |---|---|
-| **Required lenses** `{key, question, effort?, model?}` | Include them verbatim in Phase 2, with their `effort` (one of `low`, `medium`, `high`, `xhigh`) and `model` as given. They count toward the limit of 6 and are never "invented" lenses; fill the remaining slots from Phase 1. |
+| **Required lenses** `{key, question, effort?, model?}` | Include them verbatim in Phase 2, with their `effort` (one of `low`, `medium`, `high`, `xhigh`; any other value becomes the nearest of these, `max` → `xhigh`, said in one line) and `model` as given. They count toward the limit of 6 and are never "invented" lenses; fill the remaining slots from Phase 1. |
 | **Facts** the caller verified, each with its source | Add them to `args.facts` next to yours. Do not re-verify them; your own facts still follow Phase 0 step 6. |
 | **References** (files to read for context, not to review) | Never in `paths`. Name each in `args.facts` as "reference, not a review target". |
 | **Settled points** (an ID and what was decided) | Phase 5 step 4, "Repeated": a finding that contests one without bringing a fact the decision did not have is "Repeated". |
