@@ -64,11 +64,11 @@ needs no login), or whose check the person denied (D-49) is not offered (D-28). 
 providers from what is left: `openai` from Codex, `google` from Antigravity, and the opencode makers
 (`providers.md`, "opencode makers"), one model per provider across CLIs (D-20, D-56).
 
-**2. Show the notice once**, before any question, since answering is authorizing. It is the consent
+**2. Show the notice once**, with the first question, since answering is authorizing. It is the consent
 text: put it at the start of the first question's text, before the question itself, since a
 question is always shown while text written elsewhere may not be (your reasoning is never shown, even
 when the interface displays a one-line summary of it). Write the full text below, translated into the user's language and otherwise word for word. Never paraphrase it,
-shorten it, merge it with other text or turn it into a progress, status or summary line, also when
+shorten it, merge it with other text (only the screens line of step 3 follows it) or turn it into a progress, status or summary line, also when
 `setup` runs again for a project that already has an entry.
 
 > Choosing a model for a provider authorizes it for <project id>. On every cross-model review of
