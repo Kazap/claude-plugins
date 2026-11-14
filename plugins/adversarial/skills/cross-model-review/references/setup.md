@@ -65,7 +65,8 @@ providers from what is left: `openai` from Codex, `google` from Antigravity, and
 (`providers.md`, "opencode makers"), one model per provider across CLIs (D-20, D-56).
 
 **2. Show the notice once**, before any question, since answering is authorizing. It is the consent
-text: write it as its own message, right before the first question, with the full text below as a
+text: write it as visible text of your reply (never only in your reasoning, which the person does not
+see), in the same response as the first question call and before it, with the full text below as a
 quote block, translated into the user's language and otherwise word for word. Never paraphrase it,
 shorten it, merge it with other text or turn it into a progress, status or summary line, also when
 `setup` runs again for a project that already has an entry.
