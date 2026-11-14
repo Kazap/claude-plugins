@@ -207,7 +207,7 @@ The review's Phase 6, with these changes to `../review/references/report-format.
   <provider>`, or `setup` to choose another model." Dropped findings of a provider that answered
   are counted in one line under the header, from `dropped`.
 - The table's "Lenses" column becomes "Found by" (Claude lens keys and provider keys).
-- Every label and value follows the review's **Language** rule.
+- Every label and value follows the review's **Language** rule. The values in `compact.txt` and `collected.json` (severities, verdicts) are English data: translate them in the report.
 
 Application, backups and closing follow the review exactly. No second round is offered
 automatically; offer it as the review does (rule 8).

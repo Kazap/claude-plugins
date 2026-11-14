@@ -65,9 +65,9 @@ providers from what is left: `openai` from Codex, `google` from Antigravity, and
 (`providers.md`, "opencode makers"), one model per provider across CLIs (D-20, D-56).
 
 **2. Show the notice once**, before any question, since answering is authorizing. It is the consent
-text: write it as visible text of your reply (never only in your reasoning, which the person does not
-see), in the same response as the first question call and before it, with the full text below as a
-quote block, translated into the user's language and otherwise word for word. Never paraphrase it,
+text: put it at the start of the first question's text, before the question itself, since a
+question is always shown while text written elsewhere may not be (your reasoning is never shown, even
+when the interface displays a one-line summary of it). Write the full text below, translated into the user's language and otherwise word for word. Never paraphrase it,
 shorten it, merge it with other text or turn it into a progress, status or summary line, also when
 `setup` runs again for a project that already has an entry.
 
@@ -84,8 +84,8 @@ questions across calls when they fit in one: the first call holds OpenAI and Goo
 opencode questions go together in the next call (all of them, when they are 4 or fewer), so the
 person sees "opencode 1/3", "2/3" and "3/3" side by side. Follow-up questions for a model come in
 the call after that. When nothing else is offered, the opencode questions start in the first call.
-When the questions take more than one call, say so in one short line right after the notice, before
-the first call, naming what each screen holds (for example, "First OpenAI and Google; then, on a
+When the questions take more than one call, say so in one short line right after the notice, in the
+same question text, naming what each screen holds (for example, "First OpenAI and Google; then, on a
 second screen, the opencode makers, in 3 questions."), so a screen without opencode does not look
 like opencode was left out.
 

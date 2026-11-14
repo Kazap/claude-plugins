@@ -156,7 +156,8 @@ Run, Stage 1), first match wins:
    "did not answer within 10 minutes" for the alarm, otherwise the last line of stderr (for
    opencode, the error event's message), verbatim.
 2. Not a JSON object (for Google: the printed object has no object in `structured_output`; for
-   opencode: no parsable object in the answer) → failed, "answer outside the expected format".
+   opencode: no parsable object in the answer) → failed, "answer outside the expected format", followed by what the provider said instead, when it
+   said something (Google's `response`, opencode's answer text), as ": " and its first 120 characters.
 3. `unread` is a non-empty array → failed, "could not read: " plus its items joined by ", ".
 4. `findings` is not an array → failed, "answer outside the expected format".
 5. Otherwise → ok. Check each finding on its own: one that is not an object, lacks one of the
