@@ -78,8 +78,8 @@ or run `/adversarial:cross-model-review revoke <provider>`, to stop sending to a
 
 - Fixes you approve, or, when you run with `--fix`, the fixes it verified, written to the files
   under review. Fixes outside the target files always ask first.
-- The review workflow script, which Claude writes from the plugin's specification once per
-  session, and, for the cross-model review, the prompt and answer files of the external tools,
+- The review workflow script, which Claude writes from the plugin's specification the first
+  time a review needs it in a session (and fixes in place if a run fails), and, for the cross-model review, the prompt and answer files of the external tools,
   in your Claude Code session's scratchpad directory on your machine. The cross-model files are
   deleted at the end of the run.
 - Before the first edit, a backup copy of every file about to be edited that is not clean in git,

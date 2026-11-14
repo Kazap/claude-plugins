@@ -42,7 +42,7 @@ the field and what was wrong (the wording is yours):
 6. `lenses` is an array of 1 to 6 items. Above 6, the message says to merge the most correlated
    lenses down to 6.
 7. Every lens is an object whose `key` and `question` are non-blank strings, with no keys other than
-   `key`, `question`, `effort` and `model`, and keys are unique.
+   `key`, `question`, `effort` and `model`, and no two lenses share the same `key` value.
 8. `effort`, when present, is one of `low`, `medium`, `high`, `xhigh`. `model`, when present, is a
    non-blank string.
 
@@ -279,7 +279,7 @@ pipeline turns it into a null slot, handled below. The other lenses go on either
 - [ ] `meta` is a pure literal with the name, description and phases above.
 - [ ] Every validation rule throws before the first agent starts.
 - [ ] The fixed texts and the prompt templates match this file character for character.
-- [ ] READ_ONLY is interpolated in both the lens prompt and the skeptic prompt, right after their first line, and each `agent()` call passes only the options listed under Run.
+- [ ] READ_ONLY is interpolated in both the lens prompt and the skeptic prompt, after their first line and one blank line, and each `agent()` call passes only the options listed under Run.
 - [ ] FINDINGS_SCHEMA and VERDICT_SCHEMA match the JSON files, including both `required` lists.
 - [ ] No literal from the run content appears in the source, and no `replace` takes it as the replacement.
 - [ ] A throwing review agent is caught inside its stage; every failure path yields the stated error; every lens appears in `results`. Trace by hand: a review agent that throws, returns null, returns `{unread: ['x'], findings: []}`, or returns `{unread: []}` without `findings` each ends with `status: 'failed'`, never `ok` with empty findings.
