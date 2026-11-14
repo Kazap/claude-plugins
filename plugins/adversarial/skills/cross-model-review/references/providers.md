@@ -146,7 +146,8 @@ below; the main session never reads them.
 
 For opencode, `<out>` holds one JSON event per line. Its answer is the concatenation, in order, of
 the `part.text` of the events whose `part.type` is `text`; an event with `type: "error"` makes the
-run failed, with `error.data.message` (or `error.name`) as the error. Take the JSON object from the
+run failed, with `error.data.message` (or `error.name`) as the error. When there is no answer and the last
+`step_finish` event's reason is `length`, the run failed with "answer cut off at the model's output limit". Take the JSON object from the
 first `{` to the last `}` of the answer (code fences around it are fine).
 
 Then treat every provider's result like a review lens (`../review/references/workflow-spec.md`,
