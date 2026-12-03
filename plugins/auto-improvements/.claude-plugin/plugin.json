@@ -1,0 +1,25 @@
+{
+  "name": "auto-improvements",
+  "displayName": "Kazap Auto Improvements",
+  "version": "1.0.0",
+  "description": "Session retrospective for Claude Code: finds what should have gone better in the current conversation (user corrections, rework, failed commands, wrong skill steps, repeated permission prompts) and proposes recording each learning in the right place (global or project CLAUDE.md, persistent memory, a user-owned SKILL.md, or a hook or permission in a settings file). Shows each diff and writes only the items you approve.",
+  "author": {
+    "name": "Kazap Tecnologia",
+    "url": "https://github.com/Kazap"
+  },
+  "homepage": "https://github.com/Kazap/claude-plugins/tree/main/plugins/auto-improvements",
+  "repository": "https://github.com/Kazap/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "retrospective",
+    "retro",
+    "lessons-learned",
+    "claude-md",
+    "memory",
+    "hooks",
+    "self-improvement"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/Kazap/claude-plugins/blob/main/plugins/auto-improvements/PRIVACY.md",
+  "supportUrl": "https://github.com/Kazap/claude-plugins/issues"
+}

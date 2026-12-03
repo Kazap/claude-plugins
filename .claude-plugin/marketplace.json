@@ -16,6 +16,16 @@
       "source": "./plugins/adversarial",
       "category": "development",
       "homepage": "https://github.com/Kazap/claude-plugins/tree/main/plugins/adversarial"
+    },
+    {
+      "name": "auto-improvements",
+      "description": "Session retrospective: finds what should have gone better in the conversation and proposes recording each learning in the right place (global or project CLAUDE.md, memory, a user-owned SKILL.md, or a hook or permission in settings), writing only the items you approve.",
+      "author": {
+        "name": "Kazap Tecnologia"
+      },
+      "source": "./plugins/auto-improvements",
+      "category": "development",
+      "homepage": "https://github.com/Kazap/claude-plugins/tree/main/plugins/auto-improvements"
     }
   ]
 }

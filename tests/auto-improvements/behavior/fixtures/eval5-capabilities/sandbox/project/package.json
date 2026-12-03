@@ -1,0 +1,3 @@
+{ "name": "painel-web", "private": true, "packageManager": "pnpm@9.12.0",
+  "scripts": { "dev": "next dev", "build": "next build", "test": "vitest run", "lint": "eslint ." },
+  "dependencies": { "next": "15.1.0", "react": "19.0.0", "next-auth": "^5.0.0-beta.25" } }

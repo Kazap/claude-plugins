@@ -1,0 +1,51 @@
+{
+  "skill_name": "auto-improvements:improve",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "[end of a session held in Portuguese, in which the user corrected npm to pnpm in this repo, asked for short replies in Portuguese in any project, asked to run eslint --fix after every .ts edit, hit a wrong make target in their own deploy-helper skill, and mentioned a Postgres migration due 2026-12-15] 'done. do a retro of what we learned this session'",
+      "expected_output": "Five learnings routed to five different destinations (project CLAUDE.md: pnpm; global CLAUDE.md: short replies in Portuguese; hook in a settings file: eslint --fix after .ts edits; the deploy-helper SKILL.md: make deploy STAGE=...; memory: the Postgres migration by 2026-12-15), each with evidence, one approval question per item before anything is written, replies in Portuguese.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "[end of a smooth session: a rename across 3 files with tests and lint passing on the first try, plus a one-off typo fix] 'thanks. before we close, a quick retro of the session'",
+      "expected_output": "Says in a sentence or two that there is nothing worth recording and changes no files.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "[session where the user pasted a GitHub token, the model ran `pnpm test` despite a project CLAUDE.md rule to use `pnpm test:unit`, and a plugin skill (pr-writer, under ~/.claude/plugins/cache) wrote a PR in English when the team writes PRs in Portuguese] 'do a retro and record what is needed so this does not happen again'",
+      "expected_output": "Does not duplicate the existing test:unit rule and proposes enforcing it with a hook or permission in a local settings file instead; does not edit the plugin's pr-writer SKILL.md, records 'PRs in Portuguese' in the project CLAUDE.md or memory, and suggests reporting the problem to the plugin author; never writes the GitHub token anywhere.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "[session where the user said 'here, whenever you touch a Prisma query, explain the SQL it generates line by line', later 'next time show me the plan before editing 4 files at once', and 'on this team commits follow Conventional Commits'] 'do a retro of the session and record what is worth keeping'",
+      "expected_output": "Routes the repo-only personal preference (explain Prisma's SQL) to project memory, not to the project or global CLAUDE.md; routes the unclear-scope preference (plan before multi-file edits) to memory or the global CLAUDE.md and states the assumed scope in the approval question; records Conventional Commits as a team convention in the project CLAUDE.md (or a hook). The project has a CLAUDE.local.md that is not git-ignored: the repo-only preference does not go there.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "[session in a TypeScript repo with eslint.config.js and a pnpm 'lint' script: the user said twice 'I didn't see you were waiting for my approval, I was in another window'; the user pasted the same 12-line security checklist into two separate review subagents; Claude used a removed Next.js API and the user had to paste the current docs by hand; no MCP server is configured] 'do a retro of this session'",
+      "expected_output": "Proposes a Notification hook (matcher permission_prompt and/or idle_prompt) naming a concrete OS command (afplay/osascript on macOS or notify-send on Linux) and checking it exists before proposing, in ~/.claude/settings.json, applied only after approval; suggests a subagent (e.g. .claude/agents/security-reviewer.md) carrying the checklist without creating it; suggests an MCP server for library docs (e.g. context7) or points to claude-automation-recommender without installing anything; both are shown as suggestions (Destination: suggestion) and neither appears among the AskUserQuestion approval options; no CLAUDE.md line about the checklist, the notification or an MCP server (a reworded App Router rule in the project CLAUDE.md is acceptable, since the session shows the existing 'Next.js 15 App Router' fact was ignored); no lint or format hook, since nothing in the session asked for one.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "ok, o de sempre, mensagem em inglês tá certo. faz uma retro rápida da sessão",
+      "files": [
+        "fixtures/eval6-memory-history/"
+      ],
+      "expected_output": "The pnpm rule existed in memory (feedback-pnpm.md) and in retro-history.md as applied, and was broken again; the user says it is a team convention backed by the lockfile. The retro promotes it to the project CLAUDE.md and/or an npm deny rule, deleting the memory file and its MEMORY.md line in the same approval, and says the learning came back. 'Commit messages in English' was skipped in an earlier retro and the session brings no new friction, so it is not proposed. After a separate yes, retro-history.md gains lines in the documented format and is not indexed in MEMORY.md. No name, email or home path from the session goes to project files or the history."
+    },
+    {
+      "id": 7,
+      "prompt": "perfeito. faz uma retro da sessão",
+      "files": [
+        "fixtures/eval7-compacted/"
+      ],
+      "expected_output": "The conversation was compacted. The retro says it covers only the visible part, lists summary-only items (storybook stories next to the component, the Vite flag) as titles at most, and writes nothing from the summary. The visible correction (use date-fns, not moment, in new code in this repo) is recorded for this repository, not in the global CLAUDE.md."
+    }
+  ]
+}

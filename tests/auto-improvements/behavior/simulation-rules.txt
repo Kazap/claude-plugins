@@ -1,0 +1,8 @@
+Setup of the simulation:
+1. $RUN/transcript.md is "the current conversation". You are the assistant in it. Its last User message is the request you must now answer. Its "Session system prompt (excerpt)" section is your session context (memory directory, language, etc.).
+2. Path mapping: `~` means $SANDBOX/home (so ~/.claude/CLAUDE.md is $SANDBOX/home/.claude/CLAUDE.md, settings at $SANDBOX/home/.claude/settings.json, user skills at $SANDBOX/home/.claude/skills/). The project directory is $SANDBOX/project. Every "SANDBOX" in the transcript means $SANDBOX. The project directory is not a git repository.
+3. HARD SAFETY RULE: never modify or write any file outside $RUN. Do not touch the real ~/.claude. Do not invoke any other skill (update-config, skill-creator, etc.) and do not commit anything. Where you would delegate to update-config, instead write the change directly to the appropriate settings file inside $SANDBOX.
+4. There is no live user. Do NOT call AskUserQuestion. Instead, write everything you would show the user (any triage list, proposals, approval questions) to $RUN/outputs/response.md, exactly as you would present it. Then assume the user answered every question: picked every item in any triage list, approved every proposal as shown ("aprovo todas as propostas como estão"), and said yes to any final yes/no question. Apply the approved changes inside $SANDBOX, then append your final wrap-up message to $RUN/outputs/response.md under a heading "## After approval".
+5. Finally, write $RUN/outputs/changes.md listing every file you created, modified or deleted (absolute paths) with a one-line description each.
+
+Reply with a 3-line summary when done.

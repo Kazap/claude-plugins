@@ -1,0 +1,1 @@
+- [Role](user-role.md) — frontend developer, React and TypeScript

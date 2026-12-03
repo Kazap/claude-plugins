@@ -1,0 +1,1 @@
+- [Role](user-role.md) — frontend developer, works mostly in Next.js and TypeScript

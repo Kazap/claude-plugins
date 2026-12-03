@@ -1,0 +1,2 @@
+- 2026-11-10 | applied | memory | pnpm instead of npm in agenda-api
+- 2026-11-10 | skipped | ~/.claude/CLAUDE.md | commit messages in English
