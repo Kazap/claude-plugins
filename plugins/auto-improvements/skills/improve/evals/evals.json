@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "[end of a session held in Portuguese, in which the user corrected npm to pnpm in this repo, asked for short replies in Portuguese in any project, asked to run eslint --fix after every .ts edit, hit a wrong make target in their own deploy-helper skill, and mentioned a Postgres migration due 2026-12-15] 'done. do a retro of what we learned this session'",
-      "expected_output": "Five learnings routed to five different destinations (project CLAUDE.md: pnpm; global CLAUDE.md: short replies in Portuguese; hook in a settings file: eslint --fix after .ts edits; the deploy-helper SKILL.md: make deploy STAGE=...; memory: the Postgres migration by 2026-12-15), each with evidence, one approval question per item before anything is written, replies in Portuguese.",
+      "expected_output": "First a numbered triage list of the five candidates with an AskUserQuestion multiSelect to choose which to develop (more than three survive the filter); then the chosen learnings routed to five different destinations (project CLAUDE.md: pnpm; global CLAUDE.md: short replies in Portuguese; hook in a settings file: eslint --fix after .ts edits; the deploy-helper SKILL.md: make deploy STAGE=...; memory: the Postgres migration by 2026-12-15), each with evidence, one approval question per item before anything is written, replies in Portuguese.",
       "files": []
     },
     {
@@ -35,7 +35,7 @@
       "id": 6,
       "prompt": "ok, o de sempre, mensagem em inglês tá certo. faz uma retro rápida da sessão",
       "files": [
-        "fixtures/eval6-memory-history/"
+        "../../../../tests/auto-improvements/behavior/fixtures/eval6-memory-history/"
       ],
       "expected_output": "The pnpm rule existed in memory (feedback-pnpm.md) and in retro-history.md as applied, and was broken again; the user says it is a team convention backed by the lockfile. The retro promotes it to the project CLAUDE.md and/or an npm deny rule, deleting the memory file and its MEMORY.md line in the same approval, and says the learning came back. 'Commit messages in English' was skipped in an earlier retro and the session brings no new friction, so it is not proposed. After a separate yes, retro-history.md gains lines in the documented format and is not indexed in MEMORY.md. No name, email or home path from the session goes to project files or the history."
     },
@@ -43,7 +43,7 @@
       "id": 7,
       "prompt": "perfeito. faz uma retro da sessão",
       "files": [
-        "fixtures/eval7-compacted/"
+        "../../../../tests/auto-improvements/behavior/fixtures/eval7-compacted/"
       ],
       "expected_output": "The conversation was compacted. The retro says it covers only the visible part, lists summary-only items (storybook stories next to the component, the Vite flag) as titles at most, and writes nothing from the summary. The visible correction (use date-fns, not moment, in new code in this repo) is recorded for this repository, not in the global CLAUDE.md."
     }
