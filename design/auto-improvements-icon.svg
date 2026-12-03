@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Notion-style line icon: a loop arrow (the retrospective) around a rising step chart (each
+       session a little better), in the Kazap colors on a square white background; the host applies
+       its own corner mask. The PNG at plugins/auto-improvements/.claude-plugin/icon.png is
+       rendered from this. -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#ffffff"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44">
+    <path d="M784.0 400.0 A300 300 0 1 0 812.0 512.0" stroke="#8b5cf6"/>
+    <path d="M846.0 352.0 L790.0 404.0 L726.0 362.0" stroke="#8b5cf6"/>
+    <path d="M352.0 632.0 H448.0 V552.0 H544.0 V472.0 H640.0 V400.0" stroke="#4338ca"/>
+    <path d="M588.0 444.0 L640.0 392.0 L692.0 444.0" stroke="#6747df"/>
+  </g>
+</svg>

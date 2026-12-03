@@ -1,0 +1,3 @@
+{ "name": "faturas-api", "private": true, "packageManager": "pnpm@9.12.0",
+  "scripts": { "test": "vitest run", "lint": "eslint ." },
+  "dependencies": { "@prisma/client": "^5.20.0", "fastify": "^4.28.0" } }

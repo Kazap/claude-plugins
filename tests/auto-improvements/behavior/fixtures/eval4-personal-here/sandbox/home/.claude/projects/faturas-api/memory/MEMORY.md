@@ -1,0 +1,1 @@
+- [Role](user-role.md) — backend developer at a fintech, works mostly in TypeScript

@@ -7,6 +7,7 @@ A [Claude Code](https://code.claude.com) plugin marketplace published by Kazap T
 ```
 /plugin marketplace add Kazap/claude-plugins
 /plugin install adversarial@kazap
+/plugin install auto-improvements@kazap
 ```
 
 ## Plugins
@@ -14,6 +15,7 @@ A [Claude Code](https://code.claude.com) plugin marketplace published by Kazap T
 | Plugin | Commands | What it does |
 |---|---|---|
 | [`adversarial`](plugins/adversarial) | `/adversarial:review [path] [--fix]`<br>`/adversarial:cross-model-review [path] [--fix]` | Adversarial review of a design, plan, spec or code. Up to 6 read-only lenses calibrated to the content, an independent skeptic for every critical/high defect, and fixes applied only after confirmation or with `--fix`. The cross-model command adds models you authorize from OpenAI (Codex CLI), Google (Antigravity CLI) and other makers (opencode), and sends content to them. |
+| [`auto-improvements`](plugins/auto-improvements) | `/auto-improvements:improve` | Retrospective of the current session. Finds what should have gone better (corrections, rework, failed commands, wrong skill steps, rejected permission prompts) and proposes recording each learning in the right place: global or project `CLAUDE.md`, memory, a user-owned `SKILL.md`, or a hook or permission in settings. Writes only the items you approve, one by one. |
 
 ### adversarial
 
@@ -41,6 +43,18 @@ A [Claude Code](https://code.claude.com) plugin marketplace published by Kazap T
 See the plugin's [README](plugins/adversarial/README.md) and
 [PRIVACY.md](plugins/adversarial/PRIVACY.md) for the details.
 
+### auto-improvements
+
+- `/auto-improvements:improve` runs in your Claude Code session and sends nothing outside it. It also
+  starts from a plain request ("do a retro", "remember this for next time", in any language), and
+  may offer itself once, at the end of a task, after repeated corrections.
+- **It can change Claude Code's settings, including hooks and permission rules**, but only for a
+  proposal you approved after seeing the exact file and JSON. It never commits, never writes
+  secrets, and keeps personal data out of files shared with a team.
+
+See the plugin's [README](plugins/auto-improvements/README.md) and
+[PRIVACY.md](plugins/auto-improvements/PRIVACY.md) for the details.
+
 ## Development
 
 Each plugin lives in `plugins/<name>/` with its own `.claude-plugin/plugin.json`, which holds its
@@ -65,6 +79,14 @@ Run them from the repository root, so the cases can load the plugin from `plugin
 claude plugin eval . --eval-dir tests/adversarial/evals --ablation none --scaffold --allow-tools Edit Write
 ```
 
+`auto-improvements` has two trigger cases in `tests/auto-improvements/evals/`: a plain request for a
+retro starts `auto-improvements:improve` without writing anything, and a direct request for one hook
+does not start it. They keep Edit, Write and Bash out of reach:
+
+```
+claude plugin eval . --eval-dir tests/auto-improvements/evals --ablation none
+```
+
 `cross-model-review` follows the review's spec and procedure, so the workflow test above covers
 its Claude panel. Its own evals (`cross-model-trigger-by-name`, and the `not-cross-model` grader of
 `natural-language-trigger`) check only when it starts; they keep Bash and Workflow out of reach, so
@@ -82,6 +104,7 @@ this repository's root would install the tests with them. After pushing `main`, 
 
 ```
 git subtree push --prefix plugins/adversarial https://github.com/Kazap/adversarial-review-plugin.git main
+git subtree push --prefix plugins/auto-improvements https://github.com/Kazap/auto-improvements-plugin.git main
 ```
 
 Mirrors receive no direct commits. Plugin users still install from this marketplace.

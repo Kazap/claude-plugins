@@ -1,0 +1,2 @@
+- [Role](user-role.md) — backend developer, works mostly in TypeScript
+- [Use pnpm](feedback-pnpm.md) — use pnpm, not npm, in agenda-api
