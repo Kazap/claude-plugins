@@ -26,13 +26,14 @@ escaping: the matcher in settings.json is `Edit|Write`, with no backslash.
 
 - A notification hook is about the user's own machine: it goes to
   `~/.claude/settings.json`.
-- A formatter, linter or type check goes to the project's `.claude/settings.json`
-  only if the team wants it for everyone; otherwise to
-  `.claude/settings.local.json`.
-- A `SessionStart` or `Stop` hook (including a type check or test run placed
-  there) goes to `.claude/settings.local.json` unless the team explicitly asked
-  for it: in the shared `.claude/settings.json` it runs after every reply on
-  every teammate's machine. This takes precedence over the bullet above.
+- Any other hook goes to `~/.claude/settings.json` when the user wants it in
+  every project; otherwise to the project's `.claude/settings.json` only when
+  the team wants it for everyone, and to `.claude/settings.local.json` when it
+  is personal to this repository.
+  A `SessionStart` or `Stop` hook (including a type check or test run placed
+  there) goes to the shared file only when the team explicitly asked for it,
+  since there it runs on every teammate's machine, at every session start or
+  after every reply.
 - A `PostToolUse` hook runs after every matching edit, and a `Stop` hook after
   every reply. Keep both to fast commands, and a `PostToolUse` hook to the
   edited file (a whole-project type check only when it takes a few seconds, as

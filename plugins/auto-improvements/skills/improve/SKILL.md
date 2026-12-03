@@ -25,7 +25,7 @@ file in the project, use the language of the repository's docs (README, existing
 instruction files); for a new personal file (`~/.claude/CLAUDE.md`, memory), use
 the user's language.
 
-## Two entry modes
+## Entry modes
 
 - **Explicit request**: the user asked for the retro. Follow the full flow below.
 - **Single learning**: the user started this skill to record one specific
@@ -77,7 +77,8 @@ If the project's memory directory has `retro-history.md` (see section 5), read
 it. A candidate that matches an item marked applied came back after being
 recorded: treat it as a rule that exists but was broken (section 3). A
 candidate that matches an item marked skipped is dropped unless this session
-brings new evidence.
+brings new evidence. A candidate that matches an item marked suggested is shown
+again as a suggestion, noting that it was suggested before and is still open.
 
 For each candidate, keep the evidence: what happened and what the user said,
 quoted briefly. Word the learning at the scope the evidence supports. A single
@@ -195,7 +196,8 @@ would not remove the friction.
 Before proposing an edit, resolve the real path of the skill's directory, not
 just the file. Start from the "Base directory for this skill" line shown when the
 skill was loaded in this session. If it is not visible, search for it, e.g.
-`find ~/.claude/skills ~/.claude/plugins .claude/skills -name SKILL.md -path '*/<name>/*'`
+`find -L ~/.claude/skills ~/.claude/plugins .claude/skills -name SKILL.md -path '*/<name>/*'`
+(`-L` so a skill directory that is a symlink is searched too)
 (for a namespaced name like `plugin:skill`, use the part after the colon). A name
 with a `plugin:` prefix belongs to a plugin or a synced bundle, not to the user. Then run
 `realpath <skill dir>` (or `readlink -f`) to follow any symlink. Classify by the resolved path:
@@ -254,9 +256,10 @@ so the user can ask for any of them, and mention them in the wrap-up.
 When more than three candidates survive the filter and the duplicate check,
 first show a numbered triage list, one line each (title, destination, the
 evidence in a few words), and ask which to develop with `AskUserQuestion`
-(multiSelect, at most 4 options per question; use a second question for the
-rest). Build full proposals only for the chosen ones; the cap above still
-applies. With three or fewer, go straight to the proposals.
+(multiSelect, 2 to 4 options per question; with more than four candidates,
+split them across further questions of the same call, up to 4 questions, so
+that no question has a single option, e.g. 3 + 2 for five). Build full
+proposals only for the chosen ones; the cap above still applies. With three or fewer, go straight to the proposals.
 Suggestions (destinations 6 and 7) do not count toward the cap: show them last,
 under their own heading, each in the format below with Destination:
 "suggestion" and the path it would have, and in place of the diff the brief or
@@ -338,6 +341,7 @@ skipped or suggested), ask one last question with the same apply/skip
 options, showing the lines it would add: append this retro's items to
 `retro-history.md` in the project's memory directory, one line each:
 `- YYYY-MM-DD | applied|skipped|suggested | <destination> | <short title>`.
+An item already listed with the same status and title is not added again.
 The title names the problem in a few words: no quotes from the conversation,
 no secrets, no personal data. Do not add it to the MEMORY.md index: only this
 skill reads it, and an index line would load in every session. If the user

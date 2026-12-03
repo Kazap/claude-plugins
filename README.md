@@ -46,7 +46,7 @@ See the plugin's [README](plugins/adversarial/README.md) and
 ### auto-improvements
 
 - `/auto-improvements:improve` runs in your Claude Code session and sends nothing outside it. It also
-  starts from a plain request ("do a retro", "remember this for next time", in any language), and
+  starts from a plain request ("do a retro", "what did we learn", in any language), and
   may offer itself once, at the end of a task, after repeated corrections.
 - **It can change Claude Code's settings, including hooks and permission rules**, but only for a
   proposal you approved after seeing the exact file and JSON. It never commits, never writes
@@ -79,9 +79,9 @@ Run them from the repository root, so the cases can load the plugin from `plugin
 claude plugin eval . --eval-dir tests/adversarial/evals --ablation none --scaffold --allow-tools Edit Write
 ```
 
-`auto-improvements` has two trigger cases in `tests/auto-improvements/evals/`: a plain request for a
-retro starts `auto-improvements:improve` without writing anything, and a direct request for one hook
-does not start it. They keep Edit, Write and Bash out of reach:
+`auto-improvements` has three trigger cases in `tests/auto-improvements/evals/`: a plain request for a
+retro starts `auto-improvements:improve` without writing anything, while a direct request for one hook
+and a plain "remember X" do not start it. They keep Edit, Write and Bash out of reach:
 
 ```
 claude plugin eval . --eval-dir tests/auto-improvements/evals --ablation none
