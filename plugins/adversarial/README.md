@@ -1,16 +1,9 @@
 # Kazap Adversarial Review
 
-A Claude Code plugin with two commands:
-
-- `/adversarial:review [path] [--fix]` runs up to 6 read-only reviewers in parallel, each with a
-  question calibrated to the content, sends critical and high findings to an independent skeptic,
-  and only applies fixes with confirmation, or automatically with `--fix`. Nothing leaves your
-  Claude Code session.
-- `/adversarial:cross-model-review [path] [--fix]` runs the same panel plus one review by each
-  model from another family you have access to and authorize: OpenAI through the Codex CLI,
-  Google through the Antigravity CLI, and other makers (DeepSeek, Zhipu, MiniMax, NVIDIA and more)
-  through opencode, one model per maker. **It sends content to those providers.** It only runs
-  when you ask for it by name.
+A Claude Code plugin with one command, `/adversarial:review [path] [--fix]`. It runs up to 6
+read-only reviewers in parallel, each with a question calibrated to the content, sends critical and
+high findings to an independent skeptic, and only applies fixes with confirmation, or automatically
+with `--fix`. Nothing leaves your Claude Code session.
 
 Works best with the Workflow tool (multi-agent script orchestration) in Claude Code. The plugin ships
 no script: Claude writes the review workflow in your session from a written specification.
@@ -24,14 +17,12 @@ Without the Workflow tool (the desktop app, claude.ai, or a session where it is 
   pass itself. The review is not independent, so `--fix` applies nothing automatically there.
 
 Only a missing tool selects a fallback. A denied permission or a failed workflow ends the run.
-`/adversarial:cross-model-review` always needs the Workflow tool and a shell.
 
 ## Install
 
-```
-/plugin marketplace add Kazap/claude-plugins
-/plugin install adversarial@kazap
-```
+Install `adversarial` from the Claude plugin directory, or add the Kazap marketplace in Claude
+Code and install it from there; the root README of
+[Kazap/claude-plugins](https://github.com/Kazap/claude-plugins) has the commands.
 
 ## Usage
 
@@ -43,31 +34,6 @@ Only a missing tool selects a fallback. A denied permission or a failed workflow
 
 Reports and questions come in the language of the conversation. Quotes from the target stay
 verbatim.
-
-### Cross-model review
-
-```
-/adversarial:cross-model-review docs/plan.md   # panel + authorized external models
-/adversarial:cross-model-review setup          # (re)do the setup for this project
-/adversarial:cross-model-review revoke openai  # stop sending this project to OpenAI
-```
-
-The first run in a project runs a setup: it checks which supported CLIs are installed and logged
-in, lists their models (never Claude models), and asks you to authorize each provider after
-showing what it would receive. Authorization is per person (the machine user) and per project
-(the repository of the target, identified by its `origin`), kept in
-`~/.claude/adversarial/cross-model.json`, never in the project. Each run says in one line where the
-content goes. All permission prompts are answered before anything is sent, external tools run
-read-only, a provider that fails or takes more than 10 minutes is reported as failed, and the
-report says which reviewer, Claude lens or external model, found each row.
-
-Each external tool keeps its natural behavior: it may read any file it can reach on your machine
-and load its own global instructions, memories, history and plugins, and all of that may reach its
-provider. The skill does not filter it. opencode's free models (`opencode/*-free`) go through
-opencode's own service and its free-tier terms, which the setup notice states. Requires at least
-one of the Codex CLI, the Antigravity CLI or opencode, logged in (opencode's free tier needs no
-login), besides the Workflow tool. A plain request for an adversarial review always runs
-`/adversarial:review`, never this one.
 
 ### From another skill
 
@@ -106,8 +72,6 @@ one for the other.
 
 ## Layout
 
-- `skills/cross-model-review/` is the `/adversarial:cross-model-review` skill. It follows the
-  review's procedure and adds the setup, the external providers and their prompt, in `references/`.
 - `skills/review/` is the `/adversarial:review` skill: `SKILL.md`, `references/` and the behavior
   scenarios in `evals/evals.json`, several taken from real runs.
 - `skills/review/references/workflow-spec.md` specifies the review workflow. A subagent usually writes
@@ -131,14 +95,6 @@ one for the other.
   or the plain-text LICENSE.
 - `/adversarial:review` makes no network calls and reads no credential, token or environment
   variable.
-- `/adversarial:cross-model-review` calls the Codex, Antigravity and opencode CLIs you already have
-  installed, through your normal permission prompts. It asks each one whether it is logged in and
-  which models it offers, then has it review the target in its read-only mode: Codex in its
-  read-only sandbox, Antigravity in plan mode inside its sandbox with writes and commands denied,
-  and opencode with its plan agent and shell, edits and web fetch denied for that run only. It
-  downloads nothing. Those tools send the content to the providers you authorized, under your own
-  accounts or opencode's free tier. It writes `~/.claude/adversarial/cross-model.json` with your
-  choices.
 - The review runs through Claude Code's Workflow tool, with a script Claude writes in your session
   from `workflow-spec.md`. The spec allows only the runtime's `agent()`, `pipeline()`, `parallel()`,
   `phase()` and `log()`, one agent per lens plus one skeptic per critical/high defect (decisions
@@ -152,9 +108,8 @@ one for the other.
 
 ## Privacy
 
-Kazap Tecnologia receives no data from either command. `/adversarial:review` runs entirely in your
-Claude Code session; `/adversarial:cross-model-review` also sends content to the providers you
-authorize. See [PRIVACY.md](PRIVACY.md).
+Kazap Tecnologia receives no data from this plugin. The review runs entirely in your Claude Code
+session. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 
