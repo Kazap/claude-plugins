@@ -26,9 +26,10 @@ files outside what the review needs, and it uses no connectors or MCP servers.
 
 ### Where that content goes
 
-The review is done by Claude subagents dispatched through Claude Code's Workflow tool, in your
+The review is done by Claude subagents dispatched through Claude Code's Workflow tool (or, where
+that tool is missing, through the Agent tool or by Claude itself in the same conversation), in your
 session and under your own Claude account. The content they read is processed by Anthropic as
-part of that session, under the terms that already apply to your use of Claude Code. This command
+part of that session, under the terms that already apply to your use of Claude. This command
 makes no network calls and sends nothing to any other service, including Kazap Tecnologia.
 
 ## /adversarial:cross-model-review

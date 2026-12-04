@@ -10,6 +10,8 @@ Lenses: 4 (1 failed: delivery-path, returned nothing) · 20 raw findings, 14 row
 
 Every number is counted from the workflow result or your consolidated list. Duration and tokens come from the completion notification; leave them out if it doesn't carry them.
 
+In the fallback modes (`references/fallback.md`), the line starts with the mode, as that file's "Report header" says.
+
 ## 2. Table
 
 | # | Severity | Problem | Location | Lenses | Verification |

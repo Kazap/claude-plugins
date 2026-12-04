@@ -3,7 +3,7 @@ name: review
 description: Use when the user asks for an adversarial review, a review panel, a red-team or skeptical critique of a design proposal, plan, spec, diff, or code, in any language, or when another skill's instructions call for adversarial:review on an artifact it produced. Not for a quick routine look at a small change.
 argument-hint: "[path] [--fix]"
 license: MIT
-compatibility: Claude Code with the Workflow tool (multi-agent script orchestration). Without it, do not run.
+compatibility: Best with the Workflow tool (multi-agent script orchestration) in Claude Code. Without it, falls back to subagents (Agent tool) or, with neither, to a single-context review, as references/fallback.md says.
 metadata:
   author: Kazap Tecnologia
 ---
@@ -14,7 +14,7 @@ metadata:
 
 Read-only review agents whose lenses are derived from the content under review, not from a fixed checklist. The `Workflow` tool runs the lenses in parallel, and an independent skeptic tries to refute every critical or high finding. The plugin ships no script: a subagent writes the review workflow from `references/workflow-spec.md` (Phase 4). The main Claude consolidates, verifies the rest, reports, and applies a fix only when authorized.
 
-Without the `Workflow` tool, do not run: there is no fallback with per-agent effort control and schema-validated output.
+Without the `Workflow` tool (the desktop app, claude.ai, or a Claude Code session where it is not enabled), the review still runs in a weaker mode that the report names: see "Mode, before Phase 0". In the single-context mode the skeptic check is not independent, and the gate treats it so.
 
 **Language.** Write every report, question, and status message in the user's language, and pass that language to the lenses as free text in `args.language`. Translate every label the person sees: severities, verification values and marks, section titles, the before/after labels, the combined block's title and the word for a lens, following that language's grammar (gender, number). Never leave an English label in a report written in another language. The labels in backticks in this skill and its references (`fix adjusted by me`, `checked by me`, `Combined`…) are the English names of those labels, never text to copy. Quotes (`evidence`, `target_span`) stay verbatim, and replacement text keeps the language and register of the document under review.
 
@@ -30,7 +30,7 @@ Without the `Workflow` tool, do not run: there is no fallback with per-agent eff
 
 Two corollaries, both absolute:
 
-- **Review agents never edit.** The read-only clause is fixed text in `references/workflow-spec.md` that every agent prompt carries verbatim (Phase 4 checks the script for it before dispatch), and Phase 0 records a fingerprint of the target so an edit can be caught (Phase 5, step 1).
+- **Review agents never edit.** The read-only clause is fixed text in `references/workflow-spec.md` that every agent prompt carries verbatim (Phase 4 checks the script for it before dispatch; in the fallback modes it goes into each prompt from the spec, see `references/fallback.md`), and Phase 0 records a fingerprint of the target so an edit can be caught (Phase 5, step 1).
 - **Only approved fixes are applied.** Anything else you want to change (a typo you noticed, a cross-reference) is a new item: show it and ask. Never propose or record a note about the review itself (a "reviewed by N lenses" line, a changelog entry about the review) unless the user asks for it.
 
 **Rationalizations and reality** (drawn from a real pressure test and real runs, see `evals/evals.json`):
@@ -65,6 +65,8 @@ Target disambiguation, application choices, conflicts, decisions, re-runs, and t
 Tool limits: up to 4 questions per call, 2 to 4 options per question; the tool adds "Other" for free text. More items → more calls. Put the recommended option first and label it. Drop any option that would do nothing different from another one. A batch with a single row becomes a yes/no question. When several questions share a call, order them: conflicts, decisions, rows, backup.
 
 ## Procedure
+
+**Mode, before Phase 0.** Check which tools this session has. A deferred tool, listed by name and loadable with `ToolSearch`, counts as present. With `Workflow`, this is mode 1 and the procedure below runs as written. Without it, read `references/fallback.md` now: it chooses mode 2 (subagents) or mode 3 (this context alone) and names the steps that change.
 
 ### Phase 0 — Target and context (main Claude only)
 
@@ -109,6 +111,8 @@ Each lens is `{key, question}`. The question names a concrete fact about THIS co
 
 ### Phase 4 — Dispatch via Workflow
 
+In mode 2 or 3, dispatch as `references/fallback.md` says instead of steps 1 and 2 and the failure handling below.
+
 1. **Script.** If a script written from the spec already returned, in this session, a result that passed the Phase 5 shape check, reuse it: call `Workflow` with the `scriptPath` that call returned. Otherwise a subagent writes it, so the Workflow API, the spec and the script stay out of this conversation. Dispatch one general-purpose `Agent` with the prompt below, replacing `<skill dir>` with this skill's base directory and `<script path>` with a `.js` file whose name no earlier run in this session used, in the scratchpad directory your system prompt names (never a folder found by its name in the working directory's path; with no scratchpad named, another temporary directory), never inside the target's repository or the working directory, and add nothing else: no target text, facts or lenses. Wait for it, then call `Workflow` with `scriptPath` set to the path it returns.
 
    ```
@@ -128,7 +132,7 @@ The plugin pre-approves nothing, so `Workflow` may ask for permission: a runtime
   ```
   Fix the Workflow script at <saved path> so it matches the specification in <skill dir>/references/workflow-spec.md. The last run failed with: <error>. Load the workflow-authoring skill first. Read the spec in full, the two JSON files in <skill dir>/references/schemas/ and the script in one batch. Edit the script in place, then go through the spec's self-check. Do not call Workflow and do not run the script. Reply with only the absolute path of the script, or with FAILED: and the reason.
   ```
-- The same kind failing again, a fix subagent whose reply is not a path, or any other failure → report the error verbatim (for the fix subagent, its FAILED reason), say that nothing was reviewed, and offer a re-run via `AskUserQuestion`. Never fall back to a review without the workflow.
+- The same kind failing again, a fix subagent whose reply is not a path, or any other failure → report the error verbatim (for the fix subagent, its FAILED reason), say that nothing was reviewed, and offer a re-run via `AskUserQuestion`. Never fall back to mode 2 or 3.
 
 Note the duration and total tokens from the completion notification for the report header; if they are missing, leave them out.
 
@@ -180,8 +184,8 @@ In this order:
 | 3 | Fix edits any file outside the target files (read the files the fix touches, not just its Location). For a mixed target, only the conversation content counts as target; the files in `paths` are context | ask |
 | 4 | `fix written by me`, a fix with a placeholder, or `changes a business rule` | ask |
 | 5 | Unverified | ask |
-| 6 | Verified, critical or high | with `--fix`: apply. Without: ask |
-| 7 | Verified, 2+ lenses agree on the fix | with `--fix`: apply. Without: ask |
+| 6 | Verified, critical or high | with `--fix`: apply. Without: ask. In mode 3, where the same context raised and checked every finding: ask |
+| 7 | Verified, 2+ lenses agree on the fix | with `--fix`: apply. Without: ask. In mode 3: ask |
 | 8 | Anything else (1 lens, medium/low) | ask |
 
 Decisions (step 6) are always asked.
@@ -207,6 +211,7 @@ Decisions (step 6) are always asked.
 
 - **`references/report-format.md`** — report layout and question shapes (required in Phase 6)
 - **`references/persona-patterns.md`** — effort criteria and worked lens examples by content type
-- **`references/workflow-spec.md`** — the review workflow's contract (read by the subagent that writes or fixes the script in Phase 4; by you only when Phase 4 has you write or fix it yourself), with the fixed agent instructions; **`references/schemas/`** holds the output schemas the script carries
+- **`references/fallback.md`** — modes 2 and 3, for a session without the `Workflow` tool (read before Phase 0 then)
+- **`references/workflow-spec.md`** — the review workflow's contract (read by the subagent that writes or fixes the script in Phase 4; by you when Phase 4 has you write or fix it yourself, and in modes 2 and 3 for its fixed texts and prompts), with the fixed agent instructions; **`references/schemas/`** holds the output schemas the script carries
 - **`evals/evals.json`** — evaluation scenarios
 - Plugin root (two levels above this skill): **`README.md`** is for humans: when to use this skill versus other review tools
