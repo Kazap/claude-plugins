@@ -2,11 +2,11 @@
 
 A **provider** is the company that makes the model and receives the content. Three CLIs are
 supported: Codex (OpenAI), Antigravity (Google) and opencode, which reaches many makers (DeepSeek,
-Zhipu, MiniMax, NVIDIA and others), each one a provider of its own (D-56). Copilot, Kimi and any
+Zhipu, MiniMax, NVIDIA and others), each one a provider of its own. Copilot, Kimi and any
 other CLI are never offered, even when installed. Every command below runs through the normal Bash
 permission prompt: the plugin pre-approves nothing.
 
-**One model per provider, across CLIs** (D-20, D-56). OpenAI comes through Codex and Google through
+**One model per provider, across CLIs**. OpenAI comes through Codex and Google through
 Antigravity whenever those are offered; opencode offers only the other makers, plus OpenAI or
 Google when Codex or Antigravity is not offered in that setup.
 
@@ -21,11 +21,11 @@ Google when Codex or Antigravity is not offered in that setup.
 | Structured output | `--output-schema <strict schema>` and `-o <out file>`; the out file is the JSON object | `--json-schema <strict schema> --output-format json`; the result is the `structured_output` field of the printed object | none enforced: the prompt asks for the JSON shape and the answer is validated (below) |
 
 **Claude family.** Drop every model whose id, model name or display name starts with `claude`
-(case-insensitive), in every CLI and route, including opencode's `github-copilot/claude-*` (D-10).
+(case-insensitive), in every CLI and route, including opencode's `github-copilot/claude-*`.
 Never offer or accept it, even typed in the free-text answer.
 
 **Login query denied.** If the person denies the permission for an installed-or-login check, that
-CLI is not offered in this setup (D-49). It is not a failure of the run.
+CLI is not offered in this setup. It is not a failure of the run.
 
 ## opencode makers
 
@@ -38,7 +38,7 @@ Any other first word belongs to one shared provider, `opencode:other` ("Other op
 
 **Route.** Models under the `opencode/` route are served by opencode's own service (OpenCode Zen);
 those whose name ends in `-free` are its free tier, offered with the free-tier notice of
-`setup.md` (D-57). Other routes (`github-copilot/`, `openrouter/`, a provider the person logged into
+`setup.md`. Other routes (`github-copilot/`, `openrouter/`, a provider the person logged into
 or gave a key to) send through that route's account. The free tier needs opencode 1.18.0 or newer:
 with an older `opencode --version`, do not offer `opencode/` models and say to update it.
 
@@ -132,7 +132,7 @@ runs share opencode's local database and fail with "database is locked". Each st
 the run (paths, model ids) are single-quoted; nothing from the target or the facts is ever written
 into the script: they reach the tools only through the prompt files.
 
-**Natural behavior (D-54).** No command restricts what the tool reads or loads on its own: it may
+**Natural behavior.** No command restricts what the tool reads or loads on its own: it may
 read what it can reach, and it loads its global instructions, memories, history and plugins as it
 normally would (opencode, for example, loads the Claude Code instructions from the person's home
 folder, and asks, in a non-interactive run denies, reads outside the project). The setup notice

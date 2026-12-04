@@ -1,9 +1,8 @@
 # External reviewer prompt
 
 Every external model gets the same prompt: one general adversarial review of the whole target, with
-no lens (D-08), the same target block and verified facts the Claude lenses get (D-31), and the map
-of risk vectors the main session listed in the review's Phase 1, as a starting point to go beyond
-(D-59). It never gets the lens questions. Write it to a file in the scratchpad and pass that file as
+no lens, the same target block and verified facts the Claude lenses get, and the map
+of risk vectors the main session listed in the review's Phase 1, as a starting point to go beyond. It never gets the lens questions. Write it to a file in the scratchpad and pass that file as
 described in `providers.md`.
 
 Build the prompt by concatenation, never with `String.prototype.replace` or `sed` on run content.
@@ -57,7 +56,7 @@ Answer only with one JSON object, with no text before or after it, in exactly th
 
 ## Verifying an external critical or high finding
 
-The Claude skeptic verifies external critical and high defects (D-04). The collection subagent
+The Claude skeptic verifies external critical and high defects. The collection subagent
 writes one prompt file per such finding, `<run dir>/skeptic-<n>.txt`: the skeptic prompt of
 `../review/references/workflow-spec.md`, with `{READ_ONLY}`, `{SKEPTIC_LANGUAGE}`,
 `{SKEPTIC_RULES}`, `{SEVERITY_RUBRIC}` and `{target}` filled as the spec says, `{lens.key}` as the
