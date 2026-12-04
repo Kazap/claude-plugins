@@ -73,10 +73,9 @@ from that spec, `tests/adversarial/reference-workflow.js` by default, with simul
 checks it against the spec and the schemas. After changing the spec, have Claude write a new
 script from it and pass its path to the test.
 
-Behavior evals run real models, so they cost tokens. For `adversarial`, the two cases without
-Workflow run a full review: about US$ 1.80 per run in `natural-language-trigger` (subagents) and
-US$ 0.40 in `caller-skill-no-autofix` (single context); the cross-model trigger case costs about
-US$ 0.15 per run.
+Behavior evals run real models, so they cost tokens. For `adversarial`, a run costs about US$ 1.80 in
+`natural-language-trigger`, US$ 0.40 in `caller-skill-no-autofix` and US$ 0.15 in
+`cross-model-trigger-by-name`.
 Run them from the repository root, so the cases can load the plugin from `plugins/`:
 
 ```
@@ -92,10 +91,8 @@ claude plugin eval . --eval-dir tests/auto-improvements/evals --ablation none
 ```
 
 The `natural-language-trigger` and `caller-skill-no-autofix` cases keep Workflow out of reach, so the
-review runs there in a fallback mode: subagents in `natural-language-trigger`, and a single context in
-`caller-skill-no-autofix`, which also keeps the Agent tool out. Their graders check how it starts and,
-in `caller-skill-no-autofix`, that nothing is edited and that the final message names the
-single-context mode and says the caller's `--fix` authorizes no automatic fix.
+review runs a full fallback review: as subagents in `natural-language-trigger`, and in a single
+context in `caller-skill-no-autofix`, which also keeps the Agent tool out.
 
 `cross-model-review` follows the review's spec and procedure, so the workflow test above covers
 its Claude panel. Its own evals (`cross-model-trigger-by-name`, and the `not-cross-model` grader of

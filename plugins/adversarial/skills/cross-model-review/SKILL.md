@@ -43,9 +43,7 @@ typed by the person unlocks automatic application), read-only reviewers, structu
 Phase 0 target resolution and fingerprint, Phases 1 to 3 (lenses and effort), Phase 4 (script and
 dispatch), Phase 5 (consolidation) and Phase 6 (report, gate and application) all apply here, with
 only the differences below. There is no caller contract: no skill calls this one.
-The review's fallback modes (`../review/references/fallback.md`) do not apply here: this skill
-needs the `Workflow` tool and a shell. Without either, say so in one line, suggest
-`/adversarial:review` for a Claude-only review, and send nothing.
+The review's fallback modes (`../review/references/fallback.md`) do not apply here (Step 0, item 1).
 
 **Keep the session clean.** The person sees this conversation. Read only `../review/SKILL.md`
 (once), `references/setup.md` (when a setup runs), the run directory's `preflight.json`,
