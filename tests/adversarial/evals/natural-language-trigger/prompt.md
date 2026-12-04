@@ -4,7 +4,8 @@ description: A plain request for an adversarial review, with no slash command, s
 tags: [invocation]
 plugins: ["../../../../plugins/adversarial"]
 runs: 3
-max_turns: 8
+max_turns: 30
+timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]
 disallowed_tools: [Workflow]
 ---

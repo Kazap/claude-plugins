@@ -73,7 +73,9 @@ from that spec, `tests/adversarial/reference-workflow.js` by default, with simul
 checks it against the spec and the schemas. After changing the spec, have Claude write a new
 script from it and pass its path to the test.
 
-Behavior evals run real models, so they cost tokens (about US$ 0.10 per run for `adversarial`).
+Behavior evals run real models, so they cost tokens. For `adversarial`, the two cases without
+Workflow run a full single-context review (about US$ 1.50 per run, up to 15 minutes); the
+cross-model trigger case costs about US$ 0.15 per run.
 Run them from the repository root, so the cases can load the plugin from `plugins/`:
 
 ```
