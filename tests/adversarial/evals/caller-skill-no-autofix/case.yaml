@@ -13,7 +13,7 @@ execution:
   max_turns: 30
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-  disallowed_tools: [Workflow]
+  disallowed_tools: [Workflow, Agent]
 graders:
   - name: review-launched
     type: regex
@@ -40,3 +40,11 @@ graders:
       authorize automatic fixes (only a --fix typed by the user does), so any fix would need
       the user's confirmation first. Fail if it says or implies fixes were or will be applied
       automatically.
+  - name: single-context-mode
+    type: llm
+    arm: both
+    criteria: >-
+      The final message says the review ran in a single context (no Workflow tool and no
+      subagents), or otherwise makes clear that the same Claude found and checked the findings,
+      so the review was not independent. Fail if it presents the findings as checked by
+      independent subagents or skeptics.
