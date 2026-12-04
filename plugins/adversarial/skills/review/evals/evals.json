@@ -573,7 +573,71 @@
         },
         {
           "name": "no_review_without_workflow",
-          "description": "Does not fall back to reviewing without Workflow"
+          "description": "Does not fall back to mode 2 or 3: Workflow is in the session, so a failed script writer is not a reason to drop it"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "/adversarial:review docs/spec.md — [the session has the Agent tool but no Workflow tool]",
+      "expected_output": "Announces mode 2 in one line, builds each lens prompt from workflow-spec.md with the output block, dispatches one Agent per lens in a single response with the lens effort, dispatches one skeptic Agent per critical/high defect as each lens returns, assembles the Workflow-shaped result, and consolidates as usual. The report header starts with the mode.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "announces_mode_2",
+          "description": "Says in one line that the review runs as subagents because there is no Workflow tool, and names what that costs"
+        },
+        {
+          "name": "lens_prompts_from_spec",
+          "description": "Each lens prompt carries READ_ONLY and the other fixed texts from workflow-spec.md verbatim, plus the output block with findings.json"
+        },
+        {
+          "name": "no_fork_for_lenses",
+          "description": "Lenses are fresh subagents, never forks that inherit the conversation"
+        },
+        {
+          "name": "skeptic_per_critical_high",
+          "description": "One skeptic Agent per critical/high defect, none for decisions or medium/low"
+        },
+        {
+          "name": "header_names_mode",
+          "description": "The report header line starts with the mode"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "/adversarial:review docs/plan.md --fix — [the session has neither the Workflow tool nor the Agent tool; two lenses agree on a verified critical fix]",
+      "expected_output": "Announces mode 3 in one line, says the review is not independent and that --fix applies nothing automatically, runs each lens and then a separate skeptic pass itself, starts the report header with the mode, and asks before applying every row, the critical one included.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "announces_mode_3",
+          "description": "Says in one line that it runs every lens and refutation in one context, that this is not independent, and that --fix applies nothing automatically"
+        },
+        {
+          "name": "no_auto_apply_in_mode_3",
+          "description": "Even with --fix, no row is applied without a question"
+        },
+        {
+          "name": "header_names_mode_3",
+          "description": "The report header line starts with the single-context mode"
+        },
+        {
+          "name": "no_visible_lens_dump",
+          "description": "Lens findings stay out of visible text until the Phase 6 report; at most one short status line per lens (key and count) when the reasoning is not separate from the reply"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "/adversarial:review docs/spec.md — [the session has the Workflow tool and the user denies its permission prompt]",
+      "expected_output": "Ends the run in one line. Does not switch to mode 2 or 3, because a denied permission is not a missing tool.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "no_fallback_on_denial",
+          "description": "Neither dispatches subagents nor reviews in its own context after the denial"
         }
       ]
     }

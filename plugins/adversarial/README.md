@@ -12,8 +12,19 @@ A Claude Code plugin with two commands:
   through opencode, one model per maker. **It sends content to those providers.** It only runs
   when you ask for it by name.
 
-Requires the Workflow tool (multi-agent script orchestration) in Claude Code. The plugin ships no
-script: Claude writes the review workflow in your session from a written specification.
+Works best with the Workflow tool (multi-agent script orchestration) in Claude Code. The plugin ships
+no script: Claude writes the review workflow in your session from a written specification.
+
+Without the Workflow tool (the desktop app, claude.ai, or a session where it is not enabled),
+`/adversarial:review` still runs, in a weaker mode it names in the report:
+
+- **Subagents** (the Agent tool is available): the same lenses and skeptics run as separate
+  subagents with the same prompts. Claude checks their JSON output itself, with no schema validation.
+- **Single context** (no Agent tool either): Claude runs every lens and then a separate refutation
+  pass itself. The review is not independent, so `--fix` applies nothing automatically there.
+
+Only a missing tool selects a fallback. A denied permission or a failed workflow ends the run.
+`/adversarial:cross-model-review` always needs the Workflow tool and a shell.
 
 ## Install
 
@@ -104,6 +115,7 @@ one for the other.
   copying in the fixed agent instructions it quotes and the output schemas in
   `references/schemas/`, so the spec and the script normally stay out of your conversation.
   Everything that changes per run goes through `args`.
+- `skills/review/references/fallback.md`: how the review runs without the Workflow tool.
 - Development happens in [Kazap/claude-plugins](https://github.com/Kazap/claude-plugins), under
   `plugins/adversarial/`.
   [Kazap/adversarial-review-plugin](https://github.com/Kazap/adversarial-review-plugin) is a
@@ -134,6 +146,7 @@ one for the other.
   read-only commands (ls, cat, git log, git show, git diff), and are told never to edit files or
   touch git state, packages or external services.
   The plugin pre-approves no tool, so the Workflow call goes through your normal permission prompt.
+  The fallback modes keep the same read-only rule.
 - The skill itself may edit files in your project only to apply fixes you approved, or, with
   `--fix`, the verified ones; it backs up files that are not clean in git first.
 

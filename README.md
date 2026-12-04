@@ -20,7 +20,8 @@ A [Claude Code](https://code.claude.com) plugin marketplace published by Kazap T
 ### adversarial
 
 - `/adversarial:review` runs a panel of read-only Claude lenses through Claude Code's Workflow
-  tool. Nothing leaves your Claude Code session.
+  tool. Nothing leaves your Claude Code session. Without the Workflow tool it falls back to
+  subagents or to a single-context review, and the report names the mode.
 - `/adversarial:cross-model-review` runs the same panel plus one general review by each external
   model you authorize, one model per maker: OpenAI through the Codex CLI, Google through the
   Antigravity CLI, and other makers (DeepSeek, Zhipu, MiniMax, NVIDIA and more) through opencode,
@@ -86,6 +87,11 @@ and a plain "remember X" do not start it. They keep Edit, Write and Bash out of 
 ```
 claude plugin eval . --eval-dir tests/auto-improvements/evals --ablation none
 ```
+
+The `natural-language-trigger` and `caller-skill-no-autofix` cases keep Workflow out of reach, so the
+review runs there in its fallback mode (a single context, since they also leave out the Agent tool);
+their graders check only how it starts and, in `caller-skill-no-autofix`, that nothing is edited and
+that the final message says the caller's `--fix` authorizes no automatic fix.
 
 `cross-model-review` follows the review's spec and procedure, so the workflow test above covers
 its Claude panel. Its own evals (`cross-model-trigger-by-name`, and the `not-cross-model` grader of

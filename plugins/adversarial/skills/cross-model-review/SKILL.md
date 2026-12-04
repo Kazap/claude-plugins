@@ -43,6 +43,9 @@ typed by the person unlocks automatic application), read-only reviewers, structu
 Phase 0 target resolution and fingerprint, Phases 1 to 3 (lenses and effort), Phase 4 (script and
 dispatch), Phase 5 (consolidation) and Phase 6 (report, gate and application) all apply here, with
 only the differences below. There is no caller contract: no skill calls this one.
+The review's fallback modes (`../review/references/fallback.md`) do not apply here: this skill
+needs the `Workflow` tool and a shell. Without either, say so in one line, suggest
+`/adversarial:review` for a Claude-only review, and send nothing.
 
 **Keep the session clean.** The person sees this conversation. Read only `../review/SKILL.md`
 (once), `references/setup.md` (when a setup runs), the run directory's `preflight.json`,
@@ -65,7 +68,8 @@ of your own to list, parse or print findings, collected results or fingerprints.
 
 ### Step 0 — Arguments and preconditions
 
-1. No `Workflow` tool in the session → say the review needs it and stop, before any setup or
+1. No `Workflow` tool, or no tool that runs shell commands, in the session → say the review needs
+   it, suggest `/adversarial:review` for a Claude-only review, and stop, before any setup or
    question (D-33).
 2. `setup` → run Step 1 with "setup only" for the project of the session's working directory, then
    stop. `revoke <provider>` → as in `references/setup.md`, then stop.
