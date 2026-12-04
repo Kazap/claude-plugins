@@ -10,7 +10,11 @@ Lenses: 4 (1 failed: delivery-path, returned nothing) · 20 raw findings, 14 row
 
 Every number is counted from the workflow result or your consolidated list. Duration and tokens come from the completion notification; leave them out if it doesn't carry them.
 
-In the fallback modes (`references/fallback.md`), the line starts with the mode, as that file's "Report header" says.
+Before those numbers, joined by ` · `, the line names what limited this run, in this order and only when it applies: the mode outside mode 1 (`Mode: subagents (no Workflow)` or `Mode: single context (no Workflow, no subagents: not independent)`); a `--fix` that does not count, with the reason (SKILL.md, "Implicit invocation" and "Single-context mode"); no fingerprint without a shell; a lens whose effort or model could not be passed. Each was already said in one line at the start; the header keeps it in the report, where the person reads before answering.
+
+```
+Mode: single context (no Workflow, no subagents: not independent) · --fix from the calling skill not applied, since only a --fix you type counts: every fix is asked · Lenses: 2 · 3 raw findings, 3 rows, 0 decisions, 0 refuted
+```
 
 ## 2. Table
 
