@@ -12,6 +12,4 @@ investigate every report, and publish the fix in this repository.
 ## Scope
 
 The plugin ships no scripts, hooks or MCP servers: it is skill instructions that Claude follows in
-your session. `/adversarial:cross-model-review` runs the external CLIs you install and authorize
-(Codex CLI, Antigravity CLI, opencode); a vulnerability in those tools themselves belongs to their
-makers.
+your session, and it makes no network calls.

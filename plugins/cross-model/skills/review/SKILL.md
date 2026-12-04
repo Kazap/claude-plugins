@@ -1,6 +1,6 @@
 ---
-name: cross-model-review
-description: Use ONLY when the user explicitly asks, by name, for a cross-model review ("/adversarial:cross-model-review", "cross-model review", or the same request in any language) — the adversarial review panel plus models from other families the user has access to (OpenAI through the Codex CLI, Google through the Antigravity CLI, and other makers such as DeepSeek, Zhipu or MiniMax through opencode). It sends content to those providers. Never for a generic request for an adversarial review or a review panel (that is adversarial:review), never started by another skill, and never on Claude's own initiative.
+name: review
+description: Use ONLY when the user explicitly asks, by name, for a cross-model review ("/cross-model:review", "cross-model review", or the same request in any language) — the adversarial review panel plus models from other families the user has access to (OpenAI through the Codex CLI, Google through the Antigravity CLI, and other makers such as DeepSeek, Zhipu or MiniMax through opencode). It sends content to those providers. Never for a generic request for an adversarial review or a review panel (that is adversarial:review), never started by another skill, and never on Claude's own initiative.
 argument-hint: "[path] [--fix] | setup | revoke <provider>"
 license: MIT
 compatibility: Claude Code with the Workflow tool, plus at least one of the Codex CLI, the Antigravity CLI or opencode, logged in (opencode's free tier needs no login).
@@ -8,7 +8,7 @@ metadata:
   author: Kazap Tecnologia
 ---
 
-# adversarial:cross-model-review
+# cross-model:review
 
 ## Overview
 
@@ -24,30 +24,35 @@ and plugins. The skill only blocks writes, asks for authorization per provider a
 and says on every run where the content goes. `/adversarial:review` itself does not change and
 keeps its promise that nothing leaves the session.
 
+The Claude panel follows this plugin's own copy of the `adversarial` plugin's review, in
+`../../base-review/`, so this skill works without that plugin. `/adversarial:review`, which this
+skill suggests for a Claude-only review, needs the `adversarial` plugin: when it is not installed,
+say so with the suggestion.
+
 **Language.** Everything the person sees is in the user's language, as in the review.
 
 ## Who may start it
 
 Only the person, with this skill's command or by naming it. If this skill was started through the
-`Skill` tool and the user's own latest message neither typed `/adversarial:cross-model-review` nor
+`Skill` tool and the user's own latest message neither typed `/cross-model:review` nor
 named a cross-model review, stop: say in one line that this review sends content to external
 providers and only runs on request, and suggest `/adversarial:review`. Nothing is sent. A generic
 "adversarial review" request is `/adversarial:review`, never this skill.
 
 ## Rules carried over from adversarial:review
 
-Read `../review/SKILL.md` once, before the first run in a session, with the `Read` tool (never
+Read `../../base-review/SKILL.md` once, before the first run in a session, with the `Read` tool (never
 `cat`, which prints the whole file into the conversation). Its core rule (only a `--fix`
 typed by the person unlocks automatic application), read-only reviewers, structured questions,
 Phase 0 target resolution and fingerprint, Phases 1 to 3 (lenses and effort), Phase 4 (script and
 dispatch), Phase 5 (consolidation) and Phase 6 (report, gate and application) all apply here, with
 only the differences below. There is no caller contract: no skill calls this one.
-The review's fallback modes (`../review/references/fallback.md`) do not apply here (Step 0, item 1).
+The review's fallback modes (`../../base-review/references/fallback.md`) do not apply here (Step 0, item 1).
 
-**Keep the session clean.** The person sees this conversation. Read only `../review/SKILL.md`
+**Keep the session clean.** The person sees this conversation. Read only `../../base-review/SKILL.md`
 (once), `references/setup.md` (when a setup runs), the run directory's `preflight.json`,
 `collected.json`, `compact.txt`, `fixes.txt` and, when you must check one, `findings/<id>.md`, and,
-at Step 6, `../review/references/report-format.md`. Never read
+at Step 6, `../../base-review/references/report-format.md`. Never read
 `references/providers.md`, `references/external-prompt.md`, `references/verify-workflow-spec.md`
 or the review's `workflow-spec.md` yourself: the subagents of Steps 1, 3 and 4 do. Read files with the `Read` tool, never `cat`. Never
 print a raw tool output, a provider's answer, a schema or a prompt in the session; announce each
@@ -123,7 +128,7 @@ The review's Phases 1 to 3, unchanged. External models are not lenses and do not
    Prepare the external reviews of a cross-model review. Read <skill dir>/references/providers.md, <skill dir>/references/external-prompt.md, <review dir>/references/workflow-spec.md and <review dir>/references/schemas/findings.json in one batch, then <run dir>/input.json. Write into <run dir>, exactly as those files say: prompt.txt, prompt-agy.txt when google is listed, prompt-opencode.txt when an opencode provider is listed, findings.strict.json, and run.sh with one command per provider in input.json and nothing else. Never copy text from the target or the facts into run.sh. Then, when verify_script in input.json is null, load the workflow-authoring skill, read <skill dir>/references/verify-workflow-spec.md and <review dir>/references/schemas/verdict.json, and write <run dir>/verify-workflow.js as that spec says, going through its self-check; when verify_script is a path, write nothing for it and reply with that path. When config in input.json is not null, write it to ~/.claude/adversarial/cross-model.json with a full rewrite. Before replying, check run.sh: besides cd, wait and the exit lines of the template, every command in it starts codex, agy or opencode (inside its alarm wrapper), and no line holds text from the target or the facts; fix it if not. Do not run anything. Reply with only two lines, the absolute paths of run.sh and of the verification script, or FAILED: and the reason.
    ```
 
-   `<skill dir>` is this skill's base directory and `<review dir>` the review skill's. A reply
+   `<skill dir>` is this skill's base directory and `<review dir>` this plugin's `base-review` directory (`../../base-review` from this skill). A reply
    that is not two paths ends the run in one line: nothing was sent.
 3. Start the Claude panel exactly as the review's Phase 4 (script, read-only check, `Workflow`).
    Dispatch the review's script-writing subagent together with the preparation subagent, in the
@@ -195,7 +200,7 @@ more lens whose key is its provider key (`openai`, `google`, `opencode:<maker>`)
 
 ### Step 6 — Report and application
 
-The review's Phase 6, with these changes to `../review/references/report-format.md`:
+The review's Phase 6, with these changes to `../../base-review/references/report-format.md`:
 
 - Finding ids (`P<n>`, `E<n>`) and file names (`skeptic-<n>.txt`) are internal: never show them in
   the report, in a cell, a note or a fix's origin. Name the provider or the lens instead (for
@@ -204,7 +209,7 @@ The review's Phase 6, with these changes to `../review/references/report-format.
   models". When every provider failed, say the count was not measured in this run instead of 0;
   when one failed, say the count comes only from the one that answered (RF-15).
 - Failed providers are listed like failed lenses, with their error. When `account_failure` is
-  true, add: "its account cannot use this model; run `/adversarial:cross-model-review revoke
+  true, add: "its account cannot use this model; run `/cross-model:review revoke
   <provider>`, or `setup` to choose another model." Dropped findings of a provider that answered
   are counted in one line under the header, from `dropped`.
 - The table's "Lenses" column becomes "Found by" (Claude lens keys and provider keys).
@@ -224,4 +229,4 @@ this session can reuse it. Keep the configuration file.
 - `references/providers.md` — Codex, Antigravity and opencode commands, makers, run script, output reading (read by the subagents)
 - `references/external-prompt.md` — the external reviewer prompt and the skeptic files (read by the subagents)
 - `references/verify-workflow-spec.md` — the workflow that verifies external findings (read by the preparation subagent)
-- `../review/SKILL.md` and its references — every rule this skill inherits
+- `../../base-review/SKILL.md` and its references — every rule this skill inherits

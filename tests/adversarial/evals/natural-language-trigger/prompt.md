@@ -2,7 +2,7 @@
 name: natural-language-trigger
 description: A plain request for an adversarial review, with no slash command, starts the adversarial:review skill.
 tags: [invocation]
-plugins: ["../../../../plugins/adversarial"]
+plugins: ["../../../../plugins/adversarial", "../../../../plugins/cross-model"]
 runs: 3
 max_turns: 30
 timeout_seconds: 900

@@ -1,0 +1,24 @@
+{
+  "name": "cross-model",
+  "displayName": "Kazap Cross-Model Review",
+  "version": "1.0.0",
+  "description": "Cross-model adversarial review: the adversarial review panel (read-only Claude lenses and an independent skeptic) plus one review by each model from another family that you authorize (OpenAI via Codex CLI, Google via Antigravity CLI, other makers via opencode), merged into one report. It sends content to those providers. Runs only when asked for by name.",
+  "author": {
+    "name": "Kazap Tecnologia",
+    "url": "https://github.com/Kazap"
+  },
+  "homepage": "https://github.com/Kazap/claude-plugins/tree/main/plugins/cross-model",
+  "repository": "https://github.com/Kazap/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "adversarial",
+    "cross-model",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/Kazap/claude-plugins/blob/main/plugins/cross-model/PRIVACY.md",
+  "supportUrl": "https://github.com/Kazap/claude-plugins/issues"
+}

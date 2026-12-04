@@ -2,7 +2,7 @@
   "name": "adversarial",
   "displayName": "Kazap Adversarial Review",
   "version": "3.1.0",
-  "description": "Adversarial review of a design, plan, spec or code: up to 6 read-only lenses calibrated to the content run via Workflow (or, without it, as subagents or in a single context), an independent skeptic tries to refute every critical/high defect, and fixes are applied only after confirmation, or automatically with --fix. A second command, cross-model-review, adds models from other families that you authorize (OpenAI via Codex CLI, Google via Antigravity CLI, other makers via opencode), and sends content to those providers.",
+  "description": "Adversarial review of a design, plan, spec or code: up to 6 read-only lenses calibrated to the content run via Workflow (or, without it, as subagents or in a single context), an independent skeptic tries to refute every critical/high defect, and fixes are applied only after confirmation, or automatically with --fix. Everything stays in your Claude Code session.",
   "author": {
     "name": "Kazap Tecnologia",
     "url": "https://github.com/Kazap"
@@ -17,11 +17,7 @@
     "spec-review",
     "plan-review",
     "workflow",
-    "multi-agent",
-    "cross-model",
-    "codex",
-    "antigravity",
-    "opencode"
+    "multi-agent"
   ],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://github.com/Kazap/claude-plugins/blob/main/plugins/adversarial/PRIVACY.md",

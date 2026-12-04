@@ -51,7 +51,7 @@ question for its model (`setup.md`, step 3).
 
 Codex and Antigravity need every object in the schema closed. Before the first external run in a
 session, write `findings.strict.json` to the scratchpad from
-`../review/references/schemas/findings.json`: for every object with `"type": "object"`, set
+`../../base-review/references/schemas/findings.json`: for every object with `"type": "object"`, set
 `"additionalProperties": false` and make `required` list every key of its `properties`. Never edit
 the review's own schema file.
 
@@ -150,7 +150,7 @@ run failed, with `error.data.message` (or `error.name`) as the error. When there
 `step_finish` event's reason is `length`, the run failed with "answer cut off at the model's output limit". Take the JSON object from the
 first `{` to the last `}` of the answer (code fences around it are fine).
 
-Then treat every provider's result like a review lens (`../review/references/workflow-spec.md`,
+Then treat every provider's result like a review lens (`../../base-review/references/workflow-spec.md`,
 Run, Stage 1), first match wins:
 
 1. Non-zero exit in `exits.txt`, killed by the alarm (exit 142), or `<out>` missing or empty → failed. The error is
@@ -171,5 +171,5 @@ Run, Stage 1), first match wins:
 **Login or license failure.** When a provider fails because its account cannot use the model (the
 error says the person is not logged in, not licensed, has no access, or the plan or subscription
 does not include it), the report says so and suggests
-`/adversarial:cross-model-review revoke <provider key>`, or `setup` to choose another model. The
+`/cross-model:review revoke <provider key>`, or `setup` to choose another model. The
 skill changes nothing in the configuration by itself.

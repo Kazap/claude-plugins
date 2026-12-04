@@ -7,7 +7,7 @@ described in `providers.md`.
 
 Build the prompt by concatenation, never with `String.prototype.replace` or `sed` on run content.
 `{SEVERITY_RUBRIC}` and `{REPORT_RULES}` are the fixed texts of the same name in
-`../review/references/workflow-spec.md`, copied character for character. `{target}` is built exactly
+`../../base-review/references/workflow-spec.md`, copied character for character. `{target}` is built exactly
 like that spec's target block (files, content under review, verified facts), from the same values
 the Claude panel receives. `{risk_vectors}` is one `- ` line per item of `risk_vectors` in
 `input.json`, as written there.
@@ -58,7 +58,7 @@ Answer only with one JSON object, with no text before or after it, in exactly th
 
 The Claude skeptic verifies external critical and high defects. The collection subagent
 writes one prompt file per such finding, `<run dir>/skeptic-<n>.txt`: the skeptic prompt of
-`../review/references/workflow-spec.md`, with `{READ_ONLY}`, `{SKEPTIC_LANGUAGE}`,
+`../../base-review/references/workflow-spec.md`, with `{READ_ONLY}`, `{SKEPTIC_LANGUAGE}`,
 `{SKEPTIC_RULES}`, `{SEVERITY_RUBRIC}` and `{target}` filled as the spec says, `{lens.key}` as the
 provider key (`openai`, `google` or `opencode:<maker>`), `{lens.question}` as `General adversarial
 review of the whole target (no lens)`, and the finding's own fields, followed by:

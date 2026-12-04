@@ -9,13 +9,23 @@
   "plugins": [
     {
       "name": "adversarial",
-      "description": "Adversarial review of a design, plan, spec or code: read-only lenses calibrated to the content, an independent skeptic for critical/high defects, and fixes applied only after confirmation or with --fix. Optional cross-model review adds models you authorize from OpenAI (Codex CLI), Google (Antigravity CLI) and other makers (opencode), sending content to them.",
+      "description": "Adversarial review of a design, plan, spec or code: read-only lenses calibrated to the content, an independent skeptic for critical/high defects, and fixes applied only after confirmation or with --fix. Everything stays in your Claude Code session.",
       "author": {
         "name": "Kazap Tecnologia"
       },
       "source": "./plugins/adversarial",
       "category": "development",
       "homepage": "https://github.com/Kazap/claude-plugins/tree/main/plugins/adversarial"
+    },
+    {
+      "name": "cross-model",
+      "description": "Cross-model adversarial review: the adversarial review panel plus one review by each model you authorize from OpenAI (Codex CLI), Google (Antigravity CLI) and other makers (opencode), merged into one report. It sends content to those providers and runs only when asked for by name.",
+      "author": {
+        "name": "Kazap Tecnologia"
+      },
+      "source": "./plugins/cross-model",
+      "category": "development",
+      "homepage": "https://github.com/Kazap/claude-plugins/tree/main/plugins/cross-model"
     },
     {
       "name": "auto-improvements",

@@ -77,7 +77,7 @@ shorten it, merge it with other text (only the screens line of step 3 follows it
 > manages to read on this machine, inside or outside the project, and whatever the tool loads on its
 > own (its global instructions, memories, history and plugins). Nothing is filtered, and secrets or
 > personal data in any of these go too. The tools run read-only: they cannot change your files. You
-> can revoke a provider at any time with `/adversarial:cross-model-review revoke <provider key>`.
+> can revoke a provider at any time with `/cross-model:review revoke <provider key>`.
 
 **3. Ask** (up to 4 questions per call, as many calls as it takes). Never split one tool's
 questions across calls when they fit in one: the first call holds OpenAI and Google, and the

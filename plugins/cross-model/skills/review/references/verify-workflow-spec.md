@@ -8,7 +8,7 @@ external tool or service.
 ## Before writing
 
 Load the workflow-authoring skill for the Workflow script API. Read this file and
-`../review/references/schemas/verdict.json`, then write the script to the path you were given. Do
+`../../base-review/references/schemas/verdict.json`, then write the script to the path you were given. Do
 not call `Workflow` and do not run the script.
 
 ## Inputs (`args`)
@@ -36,10 +36,10 @@ on exactly two source lines: its definition and the prompt expression. Keep the 
 `isolation`, `permission`, `tools` and `cwd` out of the source, comments included: the caller checks
 the source by grep before dispatch.
 
-**READ_ONLY** is the fixed text of the same name in `../review/references/workflow-spec.md`, copied
+**READ_ONLY** is the fixed text of the same name in `../../base-review/references/workflow-spec.md`, copied
 character for character.
 
-**VERDICT_SCHEMA** is the object in `../review/references/schemas/verdict.json`, written as an object
+**VERDICT_SCHEMA** is the object in `../../base-review/references/schemas/verdict.json`, written as an object
 literal with every key, `enum`, `required` list and `description` unchanged.
 
 **Prompt** (`{READ_ONLY}` and `{file}` inserted at runtime by concatenation):
