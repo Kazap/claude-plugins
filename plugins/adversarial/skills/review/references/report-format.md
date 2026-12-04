@@ -8,7 +8,7 @@ Everything below is written in the user's language. The labels here are examples
 Lenses: 4 (1 failed: delivery-path, returned nothing) · 20 raw findings, 14 rows, 2 decisions, 2 refuted · 2 min 43 s · 268k tokens
 ```
 
-Every number is counted from the workflow result or your consolidated list. Duration and tokens come from the completion notification; leave them out if it doesn't carry them.
+Every number is counted from the workflow result or your consolidated list. Duration and tokens come from the `Workflow` completion notification; leave them out if it doesn't carry them, and always in modes 2 and 3, which have no single run to measure.
 
 Before those numbers, joined by ` · `, the line names what limited this run, in this order and only when it applies: the mode outside mode 1 (`Mode: subagents (no Workflow)` or `Mode: single context (no Workflow, no subagents: not independent)`); a `--fix` that does not count, with the reason (SKILL.md, "Implicit invocation" and "Single-context mode"); no fingerprint without a shell; a lens whose effort or model could not be passed. Each was already said in one line at the start; the header keeps it in the report, where the person reads before answering.
 
