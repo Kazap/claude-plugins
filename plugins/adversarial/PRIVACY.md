@@ -107,4 +107,5 @@ https://github.com/Kazap/claude-plugins.
 
 ## Contact
 
-Open an issue at https://github.com/Kazap/claude-plugins/issues.
+Open an issue at https://github.com/Kazap/claude-plugins/issues. Report a security issue privately,
+as [SECURITY.md](SECURITY.md) says.

@@ -3,7 +3,7 @@
 ## Where the configuration lives
 
 One file per machine user, outside every project: `~/.claude/adversarial/cross-model.json`, with
-`~` left for the shell to expand (D-36). Never read or write a configuration inside a
+`~` left for the shell to expand. Never read or write a configuration inside a
 project: a file found in a repository authorizes nothing, even if it looks like this one.
 
 ```json
@@ -38,13 +38,13 @@ records a refusal. Write the file with a full rewrite, never by appending.
 **Project id.** `git -C "<root>" remote get-url origin`, normalized: keep only the host and the
 path (no scheme, no user part before `@`, no trailing `.git`), lowercase the host (`git@github.com:Kazap/x.git` and
 `https://github.com/Kazap/x` both become `github.com/Kazap/x`). Clones and worktrees of the same
-origin are the same project (D-48). Without `origin`, or outside a repository, the id is
+origin are the same project. Without `origin`, or outside a repository, the id is
 `path:<absolute root>`.
 
 ## Running the setup (RF-01 to RF-06)
 
 The setup runs for a project with no entry, or when the person asks for it (`setup`). It is one
-step: choosing a model for a provider is authorizing that provider (D-58). Ask everything through
+step: choosing a model for a provider is authorizing that provider. Ask everything through
 `AskUserQuestion`, in the user's language.
 
 **1. Detect, with one command and a short output.** The preflight subagent (`SKILL.md`, Step 1) runs
@@ -60,9 +60,9 @@ command -v opencode >/dev/null && echo "opencode $(opencode --version </dev/null
 
 Each `codex model:` and `agy model:` line is `<id> | <about>`: Codex's own description of the model, or Antigravity's display name. An empty model list means no login. A tool not installed, without login (explain how to log in:
 `codex login`; open `agy` once and sign in; `opencode auth login`, or opencode's free tier, which
-needs no login), or whose check the person denied (D-49) is not offered (D-28). Work out the
+needs no login), or whose check the person denied is not offered. Work out the
 providers from what is left: `openai` from Codex, `google` from Antigravity, and the opencode makers
-(`providers.md`, "opencode makers"), one model per provider across CLIs (D-20, D-56).
+(`providers.md`, "opencode makers"), one model per provider across CLIs.
 
 **2. Show the notice once**, with the first question, since answering is authorizing. It is the consent
 text: put it at the start of the first question's text, before the question itself, since a
@@ -122,7 +122,7 @@ when it applies, must be in some question.
 route, and for the "Other" option "maker not identified; each model's route is named". For
 example: `opencode/deepseek-v4.1-flash-free · free · via OpenCode Zen`, with the tags translated.
 
-**Extra notices, once in the question text, never repeated in each option** (D-57): when any option
+**Extra notices, once in the question text, never repeated in each option**: when any option
 of that question has the "via OpenCode Zen" tag, "Models via OpenCode Zen go through opencode's own
 service to their maker."; when any has the "free" tag, "Free-tier models: terms on use, retention
 and training of prompts and code are usually looser than paid plans."; when it has the "Other"
@@ -133,12 +133,11 @@ follow-up question for a maker with several models follows the same rules.
 only when the run stops before that, or for `setup` alone: then open the file with the `Read` tool,
 never `cat`, and rewrite it whole with `Write`). Every chosen provider is `authorized: true` with its model and the date; every
 provider offered and not chosen ("Do not use", or a maker left unchecked) is `authorized: false`.
-If no provider is authorized, the run stops without reviewing and suggests `/adversarial:review`
-(D-28). The setup never runs again by itself for a project that has an entry; the person asks for
+If no provider is authorized, the run stops without reviewing and suggests `/adversarial:review`. The setup never runs again by itself for a project that has an entry; the person asks for
 it.
 
 ## Revoking
 
 `revoke <provider>` sets `authorized: false` for that provider in the project of the session's
 working directory (or of the path given after the provider). A run already started keeps the
-authorization it had (D-39); the next one sends nothing to that provider.
+authorization it had; the next one sends nothing to that provider.
