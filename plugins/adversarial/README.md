@@ -91,8 +91,8 @@ one for the other.
 
 ## What the plugin runs
 
-- It ships no scripts of any kind, hooks or MCP servers. Every file is Markdown, JSON, the PNG icon
-  or the plain-text LICENSE.
+- It ships no scripts of any kind, hooks or MCP servers. Every file is Markdown, JSON or the
+  plain-text LICENSE: no images.
 - `/adversarial:review` makes no network calls and reads no credential, token or environment
   variable.
 - The review runs through Claude Code's Workflow tool, with a script Claude writes in your session

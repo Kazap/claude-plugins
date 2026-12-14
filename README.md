@@ -138,7 +138,8 @@ git subtree push --prefix plugins/auto-improvements https://github.com/Kazap/aut
 Mirrors receive no direct commits. Plugin users still install from this marketplace.
 
 Plugin icons are square PNGs at `plugins/<name>/.claude-plugin/icon.png`; their SVG sources live in
-`design/`, outside the plugin folders.
+`design/`, outside the plugin folders. `adversarial` ships no icon: the directory refuses images it
+cannot check in a plugin with no live version.
 
 All content in this repository is written in English.
 
