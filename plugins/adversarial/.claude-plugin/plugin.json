@@ -1,7 +1,7 @@
 {
   "name": "adversarial",
   "displayName": "Kazap Adversarial Review",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Adversarial review of a design, plan, spec or code: up to 6 read-only lenses calibrated to the content run via Workflow (or, without it, as subagents or in a single context), an independent skeptic tries to refute every critical/high defect, and fixes are applied only after confirmation, or automatically with --fix. Everything stays in your Claude Code session.",
   "author": {
     "name": "Kazap Tecnologia",
