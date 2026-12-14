@@ -5,7 +5,7 @@ Effective date: 2026-12-04. Publisher: Kazap Tecnologia.
 This policy covers the `adversarial` Claude Code plugin and its command, `/adversarial:review`.
 Kazap Tecnologia operates no server for it and receives, collects or retains none of your data.
 
-**What changed in 3.1.0.** Versions 3.0.x also held `/adversarial:cross-model-review`, which sends
+**What changed in 3.1.1.** Earlier versions also held `/adversarial:cross-model-review`, which sends
 content to other model makers. It moved to its own plugin, `cross-model`, with its own privacy
 policy. This plugin makes no network calls and sends nothing to any other service.
 
